@@ -1,0 +1,21 @@
+name: GCR 1400 branch controls
+on:
+  push:
+    branches: [check-sample]
+    paths: [.github/workflows/gcr-1400.yml]
+permissions: {}
+jobs:
+  empty:
+    name: GCR blank control
+    if: ${{ github.repository == 'OctoPunkIO/zed-parity-20261227-1400' && github.actor == 'ldelossa' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - run: 'true'
+  inactive:
+    name: GCR skipped control
+    if: ${{ false }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - run: 'true'
